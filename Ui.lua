@@ -1,8 +1,3 @@
---[[
-    Proton UI - Interface do Menu
-    GitHub: DavizeraXxx/Proton-Ui
-    Versão: 4.4
-]]
 
 local ProtonUI = {
     Open = true,
@@ -24,7 +19,6 @@ local ProtonUI = {
     Minimized = false
 }
 
--- Serviços
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -32,9 +26,7 @@ local CoreGui = game:GetService("CoreGui")
 local LocalPlayer = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
 
--- ======================
--- UTILITÁRIOS
--- ======================
+
 local function tween(obj, props, dur)
     local info = TweenInfo.new(dur or 0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
     local t = TweenService:Create(obj, info, props)
@@ -52,9 +44,7 @@ function ProtonUI:Notify(text, duration)
     end)
 end
 
--- ======================
--- COMPONENTES
--- ======================
+
 function ProtonUI:CreateToggle(parent, text, option, callback)
     local frame = Instance.new("Frame")
     frame.Size = UDim2.new(1, -20, 0, 30)
@@ -198,11 +188,8 @@ function ProtonUI:CreatePlayerInfo(parent, player, team, color)
     return info
 end
 
--- ======================
--- FUNÇÃO: ABRIR PROTON MINI (APENAS CHAMADA)
--- ======================
 local function OpenProtonMini()
-    -- Verificar se o Proton Mini já está carregado
+
     if not _G.ProtonMini then
         pcall(function()
             _G.ProtonMini = loadstring(game:HttpGet("https://raw.githubusercontent.com/DavizeraXxx/mm2/main/mm2.lua"))()
@@ -212,7 +199,6 @@ local function OpenProtonMini()
         end)
     end
     
-    -- Abrir o Proton Mini
     if _G.ProtonMini and _G.ProtonMini.GUI and _G.ProtonMini.GUI.Main then
         _G.ProtonMini.GUI.Main.Visible = true
         _G.ProtonMini.Open = true
@@ -222,18 +208,15 @@ local function OpenProtonMini()
     end
 end
 
--- ======================
--- CONSTRUIR UI
--- ======================
+
 function ProtonUI:CreateWindow()
-    -- ScreenGui
+
     local gui = Instance.new("ScreenGui")
     gui.Name = "ProtonMenu"
     gui.Parent = CoreGui
     gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     self.GUI.ScreenGui = gui
 
-    -- Main
     local main = Instance.new("Frame")
     main.Size = UDim2.new(0, 550, 0, 400)
     main.Position = UDim2.new(0.5, -275, 0.5, -200)
@@ -250,7 +233,7 @@ function ProtonUI:CreateWindow()
     self.GUI.OriginalSize = main.Size
     self.GUI.OriginalPosition = main.Position
 
-    -- Title Bar
+
     local titleBar = Instance.new("Frame")
     titleBar.Size = UDim2.new(1, 0, 0, 30)
     titleBar.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
@@ -267,7 +250,6 @@ function ProtonUI:CreateWindow()
     title.TextSize = 15
     title.TextXAlignment = Enum.TextXAlignment.Left
 
-    -- Botão Minimizar (-)
     local minimizeBtn = Instance.new("TextButton", titleBar)
     minimizeBtn.Size = UDim2.new(0, 26, 0, 26)
     minimizeBtn.Position = UDim2.new(1, -60, 0, 2)
@@ -279,7 +261,6 @@ function ProtonUI:CreateWindow()
     Instance.new("UICorner", minimizeBtn).CornerRadius = UDim.new(0, 4)
     self.GUI.MinimizeBtn = minimizeBtn
 
-    -- Botão Fechar (×)
     local closeBtn = Instance.new("TextButton", titleBar)
     closeBtn.Size = UDim2.new(0, 26, 0, 26)
     closeBtn.Position = UDim2.new(1, -30, 0, 2)
@@ -291,7 +272,7 @@ function ProtonUI:CreateWindow()
     Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 4)
     closeBtn.MouseButton1Click:Connect(function() self:Close() end)
 
-    -- Minimizar
+
     minimizeBtn.MouseButton1Click:Connect(function()
         self.Minimized = not self.Minimized
         local content = self.GUI.ContentContainer
@@ -343,7 +324,6 @@ function ProtonUI:CreateWindow()
     tabBtns[1].BackgroundColor3 = Color3.fromRGB(30, 58, 95)
     self.GUI.TabButtons = tabBtns
 
-    -- Content Container
     local contentContainer = Instance.new("Frame")
     contentContainer.Size = UDim2.new(1, -20, 1, -75)
     contentContainer.Position = UDim2.new(0, 10, 0, 70)
@@ -353,7 +333,6 @@ function ProtonUI:CreateWindow()
     Instance.new("UICorner", contentContainer).CornerRadius = UDim.new(0, 4)
     self.GUI.ContentContainer = contentContainer
 
-    -- ScrollingFrame
     local content = Instance.new("ScrollingFrame")
     content.Size = UDim2.new(1, 0, 1, 0)
     content.BackgroundTransparency = 1
@@ -364,13 +343,11 @@ function ProtonUI:CreateWindow()
     content.Parent = contentContainer
     self.GUI.Content = content
 
-    -- UIListLayout
     local layout = Instance.new("UIListLayout")
     layout.SortOrder = Enum.SortOrder.LayoutOrder
     layout.Padding = UDim.new(0, 5)
     layout.Parent = content
 
-    -- Dragging
     local dragging, dragStart, startPos
     titleBar.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -391,14 +368,11 @@ function ProtonUI:CreateWindow()
         end
     end)
 
-    -- Load first tab
+
     self:LoadTab("Aimbot")
     self:Notify("UI carregada!")
 end
 
--- ======================
--- CARREGAR TAB
--- ======================
 function ProtonUI:LoadTab(name)
     local content = self.GUI.Content
     
@@ -514,14 +488,14 @@ function ProtonUI:LoadTab(name)
             if self.Callbacks.OnToggle then self.Callbacks:OnToggle("ESPGun", v) end
         end)
         
-        -- ===== BOTÃO: ABRIR PROTON MINI (APENAS CHAMADA) =====
+
         self:CreateButton(content, "📱 Abrir Proton Mini", function()
             OpenProtonMini()
         end)
-        -- ======================================================
+
     end
     
-    -- Atualizar CanvasSize
+
     task.wait(0.1)
     local totalHeight = 0
     for _, child in pairs(content:GetChildren()) do
@@ -532,9 +506,7 @@ function ProtonUI:LoadTab(name)
     content.CanvasSize = UDim2.new(0, 0, 0, math.max(totalHeight + 20, content.Size.Y.Offset))
 end
 
--- ======================
--- UTILITÁRIO PARA TEAM
--- ======================
+
 function ProtonUI:GetPlayerTeam(player)
     local char = player.Character
     local bp = player:FindFirstChild("Backpack")
@@ -548,9 +520,6 @@ function ProtonUI:GetPlayerTeam(player)
     end
 end
 
--- ======================
--- FECHAR
--- ======================
 function ProtonUI:Close()
     if self.GUI.ScreenGui then
         self.GUI.ScreenGui:Destroy()
@@ -559,3 +528,5 @@ function ProtonUI:Close()
 end
 
 return ProtonUI
+
+-- atualizado 10/05/2026
